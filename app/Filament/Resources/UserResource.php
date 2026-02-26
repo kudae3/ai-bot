@@ -9,6 +9,7 @@ use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
+use Illuminate\Support\Facades\Auth;
 
 class UserResource extends Resource
 {
@@ -67,7 +68,7 @@ class UserResource extends Resource
             ->actions([
                 Tables\Actions\EditAction::make(),
                 Tables\Actions\DeleteAction::make()
-                    ->visible(fn (User $record): bool => auth()->id() !== $record->id),
+                    ->visible(fn (User $record): bool => Auth::user()->id !== $record->id),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
